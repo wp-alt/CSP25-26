@@ -2,11 +2,11 @@ import random
 
 wordlist = []
 for i in range(10):
-    word = "ABCD"
-    #while len(word) > 10:
-    #    word = input("Enter a word under 10 letters: ").upper()
-    #    if len(word) > 10:
-    #        print("Please enter a word UNDER 10 letters.")
+    word = "ABCDEFGHIJKLM"
+    while len(word) > 10:
+        word = input("Enter a word under 10 letters: ").upper()
+        if len(word) > 10:
+            print("Please enter a word UNDER 10 letters.")
     wordlist.append(word)
 
 print("hello")
