@@ -3,11 +3,16 @@
 import random
 
 while True:
+    #Repeat until valid input is given
     try:
+        # Ask the user how large the grid should be and how many words to include
         size = int(input("How large do you want the grid to be? Please enter one number with the side of one side of the square (e.g., 15): "))
         words = int(input("How many words do you want to input? "))
+        # If valid break out of loop
         break
     except:
+        #If not valid ask again
+        print("Please enter a valid number.")
         continue
 
 # Generate a list of placeholder words
@@ -16,7 +21,7 @@ wordlist = []
 for i in range(words):
     word = ""
     for i in range(size):
-        word = word + "aaaa"
+        word = word + "aa"
     while len(word) > size:
         word = input(f"Enter a word under {str(size)} letters: ").upper()
         if len(word) > size:
