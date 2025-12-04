@@ -31,79 +31,93 @@ for i in range(words):
 # Simple debug output to confirm startup
 print("Generating word search...")
 
-# Build a blank character grid 
-grid = []
-for i in range(size):
-    grid.append([])
-# Fill each row of the grid with empty spaces
-for i in grid:
+while True:
+    restart = False
+    # Build a blank character grid 
+    grid = []
     for i in range(size):
-        grid[i].append(" ")
+        grid.append([])
+    # Fill each row of the grid with empty spaces
+    for i in grid:
+        for i in range(size):
+            grid[i].append(" ")
 
-# Try placing each word onto the grid either horizontally or vertically
-for i in wordlist:
-    while True:
-        if random.randint(0,1):  # Horizontal placement
-            start = size
-            while len(i) > size-start:  # ensure the word fits
-                line = random.randint(0, size - 1)
-                start = random.randint(0, size - 1)
+    # Try placing each word onto the grid either horizontally or vertically
+    for i in wordlist:
+        attempts = 0
+        while True:
+            attempts += 1
+            if attempts > 100:
+                print("Could not place all words. Trying again...")
+                restart = True
+                break
+            if random.randint(0,1):  # Horizontal placement
+                start = size
+                while len(i) > size-start:  # ensure the word fits
+                    line = random.randint(0, size - 1)
+                    start = random.randint(0, size - 1)
 
-            x = 0
-            taken = False
-            oneoverlap = False
+                x = 0
+                taken = False
+                overlap = 0
 
-            # Validate placement
-            for char in i:
-                existing = grid[line][start + x] #First index is for y, second is for x
-                if existing != " ":
-                    taken = True
-                elif existing == char:
-                    if oneoverlap:
+                # Validate placement - check for conflicts
+                for char in i:
+                    existing = grid[line][start + x] #First index is for y, second is for x
+                    if existing != " ":
                         taken = True
-                    oneoverlap = True
-                x += 1
+                    elif existing == char:
+                        if overlap == len(i)-1:  # Don't allow full overlap
+                            taken = True
+                        overlap += 1 # Don't allow entire word to overlap - if two letters in a row than it is likely that the word is the same word + that would make it very hard to read
+                    x += 1
 
-            if taken:
-                continue
+                if taken:
+                    continue
 
-            # Place the word
-            x = 0
-            for char in i:
-                grid[line][start + x] = char
-                x += 1
-            break
+                # Place the word
+                x = 0
+                for char in i:
+                    grid[line][start + x] = char
+                    x += 1
+                break
 
-        else:  # Vertical placement
-            start = size
-            while len(i) > size-start:
-                column = random.randint(0, size - 1)
-                start = random.randint(0, size - 1)
+            else:  # Vertical placement
+                start = size
+                while len(i) > size-start:
+                    column = random.randint(0, size - 1)
+                    start = random.randint(0, size - 1)
 
-            x = 0
-            taken = False
-            oneoverlap = False
+                x = 0
+                taken = False
+                overlap = 0
 
-            # Validate placement
-            for char in i:
-                existing = grid[start + x][column]
-                if existing != " ":
-                    taken = True
-                elif existing == char:
-                    if oneoverlap:
+                # Validate placement - check for conflicts
+                for char in i:
+                    existing = grid[start + x][column]
+                    if existing != " ":
                         taken = True
-                    oneoverlap = True
-                x += 1
+                    elif existing == char:
+                        if overlap == len(i)-1:  # Don't allow full overlap
+                            taken = True
+                        overlap += 1 # Don't allow entire word to overlap - if two letters in a row than it is likely that the word is the same word + that would make it very hard to read
 
-            if taken:
-                continue
+                    x += 1
 
-            # Place the word
-            x = 0
-            for char in i:
-                grid[start + x][column] = char
-                x += 1
-            break
+                if taken:
+                    continue
+
+                # Place the word
+                x = 0
+                for char in i:
+                    grid[start + x][column] = char
+                    x += 1
+                break
+    #End loop if not restarted
+    if restart:
+        continue
+    else:
+        break
 
 # Replace all empty spaces with random letters to complete the puzzle 
 for i in range(size):
