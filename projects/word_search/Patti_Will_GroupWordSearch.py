@@ -27,11 +27,10 @@ for i in grid:
 for i in wordlist:
     while True:
         if random.randint(0,1):  # Horizontal placement
-            start = 9
-            while len(i) > 9-start:  # ensure the word fits
+            start = 10
+            while len(i) > 10-start:  # ensure the word fits
                 line = random.randint(0, 9)
                 start = random.randint(0, 9)
-            print(start)
 
             x = 0
             taken = False
@@ -59,11 +58,10 @@ for i in wordlist:
             break
 
         else:  # Vertical placement
-            start = 9
-            while len(i) > 9-start:
+            start = 10
+            while len(i) > 10-start:
                 column = random.randint(0, 9)
                 start = random.randint(0, 9)
-            print(start)
 
             x = 0
             taken = False
@@ -96,15 +94,16 @@ for i in range(10):
         if grid[i][x] == " ":
             grid[i][x] = random.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
-print(grid)
-
 # Output the completed grid to a text file
 f = open("search.txt", "w")
+text = ""
 for i in grid:
     for char in i:
-        f.write(str(char) + " ")
-    f.write("\n")
+        text += str(char) + " "
+    text += "\n"
 
+f.write(text)
+print(text)
 f.close()
 
 
