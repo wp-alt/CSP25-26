@@ -39,7 +39,7 @@ for i in wordlist:
 
             # Validate placement
             for char in i:
-                existing = grid[line][start + x]
+                existing = grid[line][start + x] #First index is for y, second is for x
                 if existing != " ":
                     taken = True
                 elif existing == char:
